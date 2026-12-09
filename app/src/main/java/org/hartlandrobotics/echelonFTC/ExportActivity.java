@@ -57,6 +57,7 @@ public class ExportActivity extends EchelonActivity {
     private boolean isBlue2;
     AdminSettings adminSettings;
     String role;
+    String alliance = "grey";
 
     public static void launch(Context context) {
         Intent intent = new Intent(context, ExportActivity.class);
@@ -76,6 +77,8 @@ public class ExportActivity extends EchelonActivity {
         isRed2 = role.equalsIgnoreCase("Red2");
         isBlue1 = role.equalsIgnoreCase("Blue1");
         isBlue2 = role.equalsIgnoreCase("Blue2");
+        alliance = role.contains("red") ? "red" : "blue";
+
 
 
         matchResultViewModel = new ViewModelProvider(this).get(MatchResultViewModel.class);
@@ -137,6 +140,7 @@ public class ExportActivity extends EchelonActivity {
                     MatchResult mr = matchResultWithTeamMatch.matchResult;
                     //Match m = matchResultWithTeamMatch.match;
                     //Team t = matchResultWithTeamMatch.team;
+                    mr.setAlliance(alliance);
 
                     List<String> dataForFile = new ArrayList<>();
                     dataForFile.add(mr.getMatchResultKey());
@@ -428,7 +432,7 @@ public class ExportActivity extends EchelonActivity {
                 String currentLine = inputLines.get(lineIndex);
                 String[] columns = currentLine.split(",");
                 //String header = "Event_Key,Match_Key,Team_Key"
-
+                Log.i("ExportActivity",currentLine);
                 int len = columns.length;
                 String header = "Match_Result_Key, Event_Key,Match_Key,Team_Key,has_been_synced,alliance"
                         + ",AutoFlag1 ,AutoFlag2, AutoFlag3, AutoFlag4, AutoFlag5"

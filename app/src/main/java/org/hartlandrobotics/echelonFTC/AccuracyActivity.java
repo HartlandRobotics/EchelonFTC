@@ -121,9 +121,14 @@ public class AccuracyActivity extends EchelonActivity{
                         for (Match match : matches) {
                             String currentMatchKey = match.getMatchKey();
                             int currentMatchNumber = match.getMatchNumber();
-                            MatchScore matchScore = matchScores.stream()
+                            List<MatchScore> currentMatchScores = matchScores.stream()
                                     .filter(ms -> ms.getMatchNumber() == currentMatchNumber)
-                                    .collect(Collectors.toList()).get(0);
+                                    .collect(Collectors.toList());
+
+                            if(currentMatchScores.isEmpty()){
+                                continue;
+                            }
+                            MatchScore matchScore = currentMatchScores.get(0);
 
                             for (String currentAllianceColor : allianceColors) {
                                 AccuracyViewModel vm = new AccuracyViewModel();
@@ -252,7 +257,7 @@ public class AccuracyActivity extends EchelonActivity{
 
                     int team2Number =  Integer.parseInt(vm.getTablet2Name());
                     Opr team2Opr = allOpr.stream().filter( opr -> opr.getTeamNumber() == team2Number).findFirst().get();
-                    double team2Points = team1Opr.getOpr() - team2Opr.getFoul();
+                    double team2Points = team2Opr.getOpr() - team2Opr.getFoul();
 
                     double totalPoints = team1Points + team2Points;
 

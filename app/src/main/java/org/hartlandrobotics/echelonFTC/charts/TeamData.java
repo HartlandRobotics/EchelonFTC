@@ -78,7 +78,7 @@ public class TeamData {
                 endGameScores.put(matchNumber, matchEndGame);
                 endGamePoints += matchEndGame;
 
-                oprScores.put(matchNumber, matchOpr);
+                oprScores.put(matchNumber, 0);
 
             } else {
                 autoScores.put(matchNumber, 0);
@@ -86,8 +86,9 @@ public class TeamData {
                 endGameScores.put(matchNumber, 0);
 
                 matchOpr = currentGame.getContribution();
-                oprPoints += matchOpr;
                 oprScores.put(matchNumber, matchOpr);
+                oprPoints += matchOpr;
+
             }
 
             totalPoints += matchAuto + matchTeleOp + matchEndGame + matchOpr;

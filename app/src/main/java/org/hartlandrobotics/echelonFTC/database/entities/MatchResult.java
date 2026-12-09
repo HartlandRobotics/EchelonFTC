@@ -335,6 +335,9 @@ public class MatchResult {
 
     public String getAdditionalNotes(){ return additionalNotes; }
     public void setAdditionalNotes( String additionalNotes ){
+        additionalNotes = additionalNotes
+                .replace("/n", " ")
+                .replace(",",";");
         this.additionalNotes = additionalNotes;
     }
 
