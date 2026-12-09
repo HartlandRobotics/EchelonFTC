@@ -119,8 +119,15 @@ public class ChartAveragePointsFragment extends TeamNumberFragment {
         currentInvisibleTeams = TeamDataUtilities.invisibleTeamNumbers(this.requireContext());
         List<TeamData> visibleTeamsSortedByPoints = this.allTeamData
                 .stream()
+                .sorted(Comparator.comparingInt(
+                        teamData -> ( (
+                                ((TeamData)teamData).getAutoTotalPoints() +
+                                ((TeamData)teamData).getTeleOpPoints() +
+                                ((TeamData)teamData).getEndGamePoints())
+                                / ((TeamData)teamData).getSize()
+                        )
+                ).reversed())
                 .filter(teamData -> !currentInvisibleTeams.contains(teamData.getTeamNumber()) )
-                .sorted(Comparator.comparingInt(TeamData::getTotalPoints).reversed())
                 .collect(Collectors.toList());
 
 
